@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "c9125392-1e18-4a9f-a919-74822ad46c57",
+    "username": "admin",
+    "email": "admin@pixelnest.app",
+    "password_hash": "$argon2id$v=19$m=65536,t=2,p=2$+V6TyJ+NdPLf+5dX0UtIXA$fz4ZJztT/UzhPTwzrIWh4EdixXdXmgphSaBduVCWUGQ",
+    "display_name": "Platform Admin",
+    "role": "admin",
+    "is_active": true,
+    "created_at": "2026-05-10T07:23:29.945479"
+  },
+  {
+    "_id": "1188c648-c312-4453-8b29-fcb9897f93ac",
+    "username": "arooj",
+    "email": "arooj@gmail.com",
+    "password_hash": "$argon2id$v=19$m=65536,t=2,p=2$6BFrZLFQF5xJgr4H1pF8GQ$Uo4T4enbgQS5iZ/iDUKA3OC1wEBbRnCJ1vBMe9nDdaE",
+    "display_name": "arooj",
+    "role": "consumer",
+    "is_active": true,
+    "created_at": "2026-05-10T07:25:38.661683"
+  },
+  {
+    "_id": "53d3465a-6790-4610-8b45-1b0477867ad1",
+    "username": "admin.arooj",
+    "email": "arooj.admin@gmail.com",
+    "password_hash": "$argon2id$v=19$m=65536,t=2,p=2$/aDW7XcL/5w0ViVlCSSB0w$pACOGXJoNsIjaedPUCI3qm5OKlZ0iyub70iC94d2b2E",
+    "display_name": "Arooj Khanum",
+    "role": "creator",
+    "is_active": true,
+    "created_at": "2026-05-10T07:26:43.513307"
+  }
+]

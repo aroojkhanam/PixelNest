@@ -1,0 +1,12 @@
+[
+  {
+    "_id": "e11babf3-9bb5-4a9d-8d49-cda093d4bca6",
+    "photo_id": "db946dfe-1e6c-4e16-b7f9-66f3fe82bbf9",
+    "author_id": "1188c648-c312-4453-8b29-fcb9897f93ac",
+    "author_name": "arooj",
+    "content": "brutal pic",
+    "sentiment": "neutral",
+    "sentiment_score": 0.5,
+    "created_at": "2026-05-10T07:31:52.523211"
+  }
+]

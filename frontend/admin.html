@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — PixelNest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="index.html"><div class="logo-hex">PN</div> PixelNest</a></div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec-label">Discover</div>
+      <a href="index.html" class="sidebar-link"><span class="ico">🏠</span> Home</a>
+      <div class="nav-sec-label">Admin</div>
+      <a href="admin.html" class="sidebar-link active"><span class="ico">⚙️</span> Admin Panel</a>
+      <a href="upload.html" class="sidebar-link"><span class="ico">📤</span> Upload Photo</a>
+      <div id="sidebarAuth"></div>
+    </nav>
+    <div class="sidebar-footer">PixelNest © 2025</div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div style="font-size:0.875rem;font-weight:600">⚙️ Admin Panel</div>
+      <div class="topbar-right" id="topbarRight"></div>
+    </div>
+
+    <div class="page-content">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">📷</div><div class="stat-value" id="sPhotos">—</div><div class="stat-label">Photos</div></div>
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value" id="sUsers">—</div><div class="stat-label">Users</div></div>
+        <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-value" id="sComments">—</div><div class="stat-label">Comments</div></div>
+      </div>
+
+      <!-- UPLOAD PHOTO (admin can upload too) -->
+      <div class="panel">
+        <div class="panel-header"><h2>📤 Upload Photo</h2></div>
+        <div class="panel-body">
+          <div class="alert" id="uploadAlert"></div>
+          <form id="uploadForm">
+            <div class="dropzone" id="dropzone">
+              <div class="dz-inner" id="dzInner">
+                <div class="dz-icon">🖼️</div>
+                <p class="dz-main">Drop photo here or <span onclick="document.getElementById('fileInput').click()" style="color:var(--accent);cursor:pointer;font-weight:500">browse</span></p>
+                <p class="dz-sub">JPG, PNG, GIF, WebP — max 16 MB</p>
+              </div>
+              <img id="dzPreview" class="dz-preview-img" alt="Preview"/>
+              <div class="dz-file-name" id="dzFileName"></div>
+              <input type="file" id="fileInput" accept="image/*" style="display:none"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Title <span style="color:#dc2626">*</span></label>
+                <input type="text" id="u_title" placeholder="Photo title" required/>
+              </div>
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="u_location" placeholder="e.g. London, UK"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Caption</label>
+              <textarea id="u_caption" rows="2" placeholder="Describe this photo…"></textarea>
+            </div>
+            <div class="form-group">
+              <label>People tagged</label>
+              <input type="text" id="u_people" placeholder="e.g. Alice, Bob"/>
+            </div>
+            <div class="upload-progress" id="uploadProgress">
+              <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+              <div class="prog-label" id="progLabel">Uploading…</div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="uploadBtn">📤 Upload Photo</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CREATE CREATOR -->
+      <div class="panel">
+        <div class="panel-header"><h2>➕ Create Creator Account</h2></div>
+        <div class="panel-body">
+          <div class="alert" id="alert"></div>
+          <form id="creatorForm">
+            <div class="form-row">
+              <div class="form-group"><label>Username</label><input type="text" id="c_user" placeholder="username" required/></div>
+              <div class="form-group"><label>Display name</label><input type="text" id="c_name" placeholder="Full name"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Email</label><input type="email" id="c_email" placeholder="email@example.com" required/></div>
+              <div class="form-group"><label>Password</label><input type="password" id="c_pass" placeholder="min 8 characters" required/></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Creator</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- USERS TABLE -->
+      <div class="panel">
+        <div class="panel-header"><h2>👥 All Users</h2></div>
+        <div id="userTable"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

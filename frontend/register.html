@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join PixelNest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-banner">
+    <div class="banner-logo"><div class="logo-hex">PN</div> PixelNest</div>
+    <div class="banner-tagline">Join our community.<br/>Discover amazing photography.</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-inner">
+      <h2>Create account</h2>
+      <p class="auth-sub">Consumer accounts self-register. Creators are invited by admins.</p>
+      <div class="alert" id="alert"></div>
+      <form id="registerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="e.g. johndoe" required/>
+          </div>
+          <div class="form-group">
+            <label>Display name</label>
+            <input type="text" id="display_name" placeholder="John Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="email" placeholder="john@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Password <span class="form-hint" style="display:inline">(min 8 characters)</span></label>
+          <input type="password" id="password" placeholder="Choose a strong password" required/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Create account</button>
+      </form>
+      <p class="auth-footer">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const alertEl = document.getElementById('alert');
+  btn.disabled = true; btn.textContent = 'Creating…';
+  alertEl.className = 'alert';
+  try {
+    const data = await API.register({
+      username: document.getElementById('username').value.trim(),
+      display_name: document.getElementById('display_name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+    });
+    Auth.setSession(data.token, data.user);
+    window.location.href = '/index.html';
+  } catch (err) {
+    alertEl.textContent = err.message || 'Registration failed';
+    alertEl.className = 'alert error';
+    btn.disabled = false; btn.textContent = 'Create account';
+  }
+});
+</script>
+</body>
+</html>

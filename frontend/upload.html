@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Photo — PixelNest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="index.html"><div class="logo-hex">PN</div> PixelNest</a></div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec-label">Discover</div>
+      <a href="index.html" class="sidebar-link"><span class="ico">🏠</span> Home</a>
+      <a href="search.html" class="sidebar-link"><span class="ico">🔍</span> Search</a>
+      <div class="nav-sec-label">Creator</div>
+      <a href="upload.html" class="sidebar-link active"><span class="ico">📤</span> Upload</a>
+      <a href="dashboard.html" class="sidebar-link"><span class="ico">🎨</span> My Studio</a>
+      <div class="nav-sec-label">Account</div>
+      <div id="sidebarAuth"></div>
+    </nav>
+    <div class="sidebar-footer">PixelNest © 2025</div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-right" id="topbarRight"></div>
+    </div>
+
+    <div class="page-content" style="max-width:620px">
+      <div class="page-header">
+        <h1>📤 Upload Photo</h1>
+        <p>Share your photography with the PixelNest community</p>
+      </div>
+
+      <div class="alert" id="alert"></div>
+
+      <form id="uploadForm">
+        <!-- Drop zone -->
+        <div class="dropzone" id="dropzone">
+          <div class="dz-inner" id="dzInner">
+            <div class="dz-icon">🖼️</div>
+            <p class="dz-main">Drop your photo here or <span onclick="document.getElementById('fileInput').click()">browse files</span></p>
+            <p class="dz-sub">JPG, PNG, GIF, WebP — maximum 16 MB</p>
+          </div>
+          <img id="dzPreview" class="dz-preview-img" alt="Preview"/>
+          <div class="dz-file-name" id="dzFileName"></div>
+          <input type="file" id="fileInput" accept="image/*" style="display:none"/>
+        </div>
+
+        <div class="form-group">
+          <label>Title <span style="color:#dc2626">*</span></label>
+          <input type="text" id="title" placeholder="Give your photo a meaningful title" required/>
+        </div>
+
+        <div class="form-group">
+          <label>Caption</label>
+          <textarea id="caption" rows="3" placeholder="Tell the story behind this photo…"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="e.g. Paris, France"/>
+          </div>
+          <div class="form-group">
+            <label>People tagged</label>
+            <input type="text" id="people_tagged" placeholder="e.g. Alice, Bob"/>
+          </div>
+        </div>
+
+        <div class="upload-progress" id="uploadProgress">
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+          <div class="prog-label" id="progLabel">Uploading…</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Upload Photo</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

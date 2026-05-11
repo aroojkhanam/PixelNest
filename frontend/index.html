@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PixelNest — Discover Photography</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><div class="logo-hex">PN</div> PixelNest</a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec-label">Discover</div>
+      <a href="index.html" class="sidebar-link active"><span class="ico">🏠</span> Home</a>
+      <a href="search.html" class="sidebar-link"><span class="ico">🔍</span> Search</a>
+      <div class="nav-sec-label">Account</div>
+      <div id="sidebarAuth"></div>
+    </nav>
+    <div class="sidebar-footer">PixelNest © 2025</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-search">
+        <span class="topbar-search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search photos, places, people…" onkeydown="if(event.key==='Enter')doSearch()"/>
+      </div>
+      <div class="topbar-right" id="topbarRight"></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="home-hero">
+      <h1>Discover the World Through a Lens</h1>
+      <p>Stunning photography from creators. Explore, rate, and engage.</p>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar" style="margin-top:1.25rem">
+      <span class="filter-label">Sort by:</span>
+      <button class="filter-btn active" data-sort="newest">🕐 Latest</button>
+      <button class="filter-btn" data-sort="top_rated">⭐ Top Rated</button>
+      <button class="filter-btn" data-sort="most_viewed">🔥 Trending</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="photo-grid" id="photoGrid">
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-left"><img class="modal-photo" id="modalPhoto" src="" alt=""/></div>
+    <div class="modal-right" id="modalRight"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "db946dfe-1e6c-4e16-b7f9-66f3fe82bbf9",
+    "title": "images",
+    "caption": "aa",
+    "location": "aa",
+    "people_tagged": "aa",
+    "image_url": "/uploads/photos/9417b013-43b3-458b-926f-25fea6699fd8.jpg",
+    "thumbnail_url": "/uploads/thumbnails/thumb_f5645d8b-7b8e-4581-94e5-e57aee0c085d.jpg",
+    "blob_name": "9417b013-43b3-458b-926f-25fea6699fd8.jpg",
+    "file_size": 4234,
+    "width": 183,
+    "height": 275,
+    "ai_tags": [],
+    "ai_caption": "",
+    "view_count": 5,
+    "avg_rating": 5.0,
+    "rating_count": 1,
+    "creator_id": "c9125392-1e18-4a9f-a919-74822ad46c57",
+    "creator_name": "Platform Admin",
+    "upload_date": "2026-05-10T07:31:13.201765",
+    "is_active": true
+  }
+]

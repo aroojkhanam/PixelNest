@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Studio — PixelNest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="index.html"><div class="logo-hex">PN</div> PixelNest</a></div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec-label">Discover</div>
+      <a href="index.html" class="sidebar-link"><span class="ico">🏠</span> Home</a>
+      <a href="search.html" class="sidebar-link"><span class="ico">🔍</span> Search</a>
+      <div class="nav-sec-label">Creator</div>
+      <a href="upload.html" class="sidebar-link"><span class="ico">📤</span> Upload</a>
+      <a href="dashboard.html" class="sidebar-link active"><span class="ico">🎨</span> My Studio</a>
+      <div class="nav-sec-label">Account</div>
+      <div id="sidebarAuth"></div>
+    </nav>
+    <div class="sidebar-footer">PixelNest © 2025</div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div style="font-size:0.875rem;font-weight:600">My Studio</div>
+      <div class="topbar-right">
+        <a href="upload.html" class="btn btn-primary btn-sm">+ Upload</a>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <h1 id="dashTitle">🎨 My Studio</h1>
+        <p id="dashSub">Your uploaded photos</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">📷</div><div class="stat-value" id="sTotal">—</div><div class="stat-label">Photos</div></div>
+        <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-value" id="sViews">—</div><div class="stat-label">Total Views</div></div>
+        <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value" id="sRating">—</div><div class="stat-label">Avg Rating</div></div>
+      </div>
+
+      <!-- Photo grid -->
+      <div class="photo-grid" id="dashGrid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
